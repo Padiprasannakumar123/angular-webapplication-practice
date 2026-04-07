@@ -1,0 +1,16 @@
+---
+description: Angular Component File Structure Rule
+alwaysApply: true
+---
+
+## Rule Description
+When generating any Angular component (feature, UI component, or page), you MUST split the code into three separate files following Angular's standard file separation pattern. **All styling MUST use Tailwind CSS classes directly in the HTML template.**
+
+## File Structure Requirements
+
+For each Angular component, create the following files:
+
+feature-name/
+├── feature-name.component.ts # TypeScript logic
+├── feature-name.component.html # Template HTML with Tailwind classes
+└── feature-name.component.css # EMPTY file (no custom CSS)

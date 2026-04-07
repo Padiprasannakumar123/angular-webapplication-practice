@@ -1,0 +1,68 @@
+---
+description: Figma to UI development with intelligent color management and reuse
+globs: **/*.component.ts,**/*.component.html,**/*.component.css,**/styles.css
+alwaysApply: false
+---
+
+# Figma to UI Development Rule with Color Management
+
+## Rule Description
+When developing UI from Figma designs, you MUST implement an intelligent color management system that extracts, stores, and reuses colors across multiple Figma frames/components. All global colors MUST be stored in `src/styles.css` as CSS custom properties (variables).
+
+## Color Management Workflow
+
+## Step 1: Extract Colors from Figma
+
+When a user provides a Figma frame link, you MUST:
+1. Use Figma MCP to analyze the frame
+2. Extract ALL colors including: backgrounds, text, borders, buttons, icons, shadows
+3. Convert all colors to HEX format
+
+## Step 2: Check Global Color Store
+
+Before creating ANY new color, you MUST:
+1. Read `src/styles.css` to check existing CSS custom properties
+2. Look for variables like: `--color-primary`, `--color-bg-page`, `--color-text-secondary`
+3. Compare extracted HEX values with existing variable values
+
+## Step 3: Color Decision Logic
+
+For EACH color extracted from Figma:
+
+| Situation | Action |
+|-----------|--------|
+| Color exists in `src/styles.css` | ✅ REUSE existing CSS variable |
+| Color does NOT exist | ✨ CREATE new CSS variable and add to `src/styles.css` |
+| Color exists but different opacity | ✅ REUSE existing + add opacity modifier |
+
+## Step 4: Store Colors in src/styles.css
+
+All global colors MUST be stored as CSS custom properties in `src/styles.css`:
+
+```css
+/* src/styles.css - Global Color Store */
+:root {
+  /* Primary Colors */
+  --color-primary: #3B82F6;
+  --color-primary-dark: #2563EB;
+  --color-primary-light: #60A5FA;
+  
+  /* Background Colors */
+  --color-bg-page: #F9FAFB;
+  --color-bg-card: #FFFFFF;
+  --color-bg-sidebar: #1F2937;
+  
+  /* Text Colors */
+  --color-text-primary: #111827;
+  --color-text-secondary: #6B7280;
+  --color-text-inverse: #FFFFFF;
+  
+  /* Border Colors */
+  --color-border-default: #E5E7EB;
+  --color-border-focus: #3B82F6;
+  
+  /* Status Colors */
+  --color-success: #10B981;
+  --color-error: #EF4444;
+  --color-warning: #F59E0B;
+}
