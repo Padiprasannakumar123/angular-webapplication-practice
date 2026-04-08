@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Header } from './components/header/header';
 import { User } from './components/user/user';
+import { DUMMY_USERS } from './data/dummy-users';
 
 @Component({
   selector: 'app-root',
@@ -8,4 +9,6 @@ import { User } from './components/user/user';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {}
+export class App {
+  users = DUMMY_USERS;
+}

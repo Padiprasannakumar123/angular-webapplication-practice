@@ -1,4 +1,4 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, Input } from '@angular/core';
 import { DUMMY_USERS } from '../../data/dummy-users';
 
 const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length);
@@ -18,12 +18,20 @@ export class User {
   // Before there are no signals angular uses zone.js to detect the changes in the component and the data is updated in the html template when the data is changed in the component.
   // now with the help of signals angular uses change detection mechanism to detect the changes in the component and the data is updated in the html template when the data is changed in the component.
   // computed is used to compute the value of the property in the component. It always returns a signal.
-  selectedUser = signal(DUMMY_USERS[randomIndex])
-  imagePath = computed(() => 'assets/images/' + this.selectedUser().avatar)
+  // selectedUser = signal(DUMMY_USERS[randomIndex])
+  // imagePath = computed(() => 'assets/images/' + this.selectedUser().avatar)
   // angular uses it chamge detection mechanism to detect the changes in the component and the data is updated in the html template when the data is changed in the component.
-  onSelectUser() {
-    console.log('User selected: ', this.selectedUser.name);
-    const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length);
-    this.selectedUser.set(DUMMY_USERS[randomIndex])
+  // @Input() is used to pass the data from the parent component to the child component.
+  // @Input is a decorator that is used to define the input property in the component.
+  // required: true is used to make the input property required.
+  // if we use the ! then we are telling the typescript compiler that the input property is required and it will not be undefined. 
+  // but it is not showed in the html template if we use the !. so we use the required: true to make the input property required and it will be showed in the html template.
+  @Input({required: true}) avatar!: string;
+  @Input({required: true}) name!: string;
+
+  get ImagePath() {
+    return 'assets/images/' + this.avatar;
   }
+
+  onSelectUser() {}
 }
