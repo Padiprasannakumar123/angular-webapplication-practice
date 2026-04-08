@@ -191,6 +191,109 @@ Based on `package.json` in this repository:
 - `rxjs`: `~7.8.0`
 - `tailwindcss`: `^4.1.12`
 
+---
+
+## Angular Signals (Definition, Usage, and Best Practices)
+
+Angular Signals are a fine-grained reactivity system introduced in modern Angular to manage state with less boilerplate and predictable UI updates.
+
+### What is a Signal?
+
+A signal is a reactive value container.
+- You read it like a function call: `count()`
+- You update it with `set()` or `update()`
+- Angular automatically tracks where it is used and updates those parts of the UI
+
+### Why Signals?
+
+- Simpler local state management in components
+- Better readability for UI state
+- Fine-grained updates (better performance for many scenarios)
+- Works nicely with standalone components in Angular 21+
+
+### Core Signal APIs
+
+- `signal(initialValue)`: creates writable reactive state
+- `computed(() => expression)`: derived signal based on other signals
+- `effect(() => { ... })`: side effects that run when dependencies change
+- `input()`: reactive component inputs (modern input API)
+- `model()`: two-way bound reactive model input
+
+### Basic example
+
+```ts
+import { Component, computed, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-counter',
+  standalone: true,
+  template: `
+    <p>Count: {{ count() }}</p>
+    <p>Double: {{ doubleCount() }}</p>
+    <button (click)="increment()">Increment</button>
+  `
+})
+export class CounterComponent {
+  count = signal(0);
+  doubleCount = computed(() => this.count() * 2);
+
+  increment() {
+    this.count.update((value) => value + 1);
+  }
+}
+```
+
+### When to use Signals vs RxJS
+
+- Use **Signals** for local/component UI state (toggles, selected item, form UI states)
+- Use **RxJS** for async streams and complex event/data flows (HTTP chains, websockets, retries)
+- In real apps, both are commonly used together
+
+### Signals best practices
+
+- Keep state close to where it is used
+- Use `computed` for derived values instead of recalculating in template
+- Keep `effect` for side effects only (logging, localStorage sync, integrations)
+- Do not overuse global state for simple local component state
+
+---
+
+## What you changed in this branch
+
+This section documents your current branch work so it is easy to review before push.
+
+### 1. Header component moved to Tailwind
+
+- Styling was moved from `src/app/components/header/header.css` to `src/app/components/header/header.html`
+- `header.css` is now empty to follow your project rule
+
+### 2. User component moved to Tailwind
+
+- Styling was moved from `src/app/components/user/user.css` to `src/app/components/user/user.html`
+- `user.css` is now empty to follow your project rule
+- Click behavior in `user.ts` still selects a random user correctly
+
+### 3. App shell moved to Tailwind
+
+- Layout styling was moved from `src/app/app.css` to `src/app/app.html`
+- `app.css` is now empty
+
+### 4. Rule compliance achieved
+
+Your code now follows your workspace rule:
+- Keep component logic/template/style separated
+- Put styling in HTML template using Tailwind classes
+- Keep component `.css` files empty
+
+---
+
+## Ready-to-push checklist
+
+- [x] Angular + Tailwind setup works
+- [x] Header, User, and App shell styles migrated to Tailwind
+- [x] Component CSS files emptied as requested
+- [x] README updated with Angular concepts + Signals + branch changes
+- [ ] Commit and push branch
 
 
 
