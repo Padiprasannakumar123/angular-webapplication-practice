@@ -14,3 +14,5 @@ feature-name/
 ├── feature-name.component.ts # TypeScript logic
 ├── feature-name.component.html # Template HTML with Tailwind classes
 └── feature-name.component.css # EMPTY file (no custom CSS)
+
+## Use tailwind css always if there is the code in the .css then change that to tailwind css and make the .css file to empty in the component css files

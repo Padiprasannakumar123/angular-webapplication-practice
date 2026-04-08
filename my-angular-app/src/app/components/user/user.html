@@ -1,0 +1,13 @@
+<div class="overflow-hidden rounded-md shadow-[0_1px_6px_rgba(0,0,0,0.1)]">
+  <button
+    (click)="onSelectUser()"
+    class="flex w-full min-w-40 cursor-pointer items-center gap-2 bg-[#433352] px-2 py-1.5 text-left text-[#c3b3d1] transition-colors duration-150 hover:bg-[#9965dd] hover:text-[#150722] active:bg-[#9965dd] active:text-[#150722]"
+  >
+    <img
+      [src]="ImagePath"
+      [alt]="selectedUser.name"
+      class="w-8 rounded-full object-contain shadow-[0_1px_8px_rgba(0,0,0,0.3)]"
+    />
+    <span class="m-0 p-0 text-[0.8rem] font-normal">{{ selectedUser.name }}</span>
+  </button>
+</div>
