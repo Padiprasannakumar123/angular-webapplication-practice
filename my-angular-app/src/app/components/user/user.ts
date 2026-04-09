@@ -1,5 +1,6 @@
-import { Component, signal, computed, Input } from '@angular/core';
+import { Component, signal, computed, Input, input, Output, EventEmitter,output } from '@angular/core';
 import { DUMMY_USERS } from '../../data/dummy-users';
+import { UserType } from '../../models/user.model';
 
 const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length);
 @Component({
@@ -26,12 +27,27 @@ export class User {
   // required: true is used to make the input property required.
   // if we use the ! then we are telling the typescript compiler that the input property is required and it will not be undefined. 
   // but it is not showed in the html template if we use the !. so we use the required: true to make the input property required and it will be showed in the html template.
-  @Input({required: true}) avatar!: string;
-  @Input({required: true}) name!: string;
+  // @Input({required: true}) id!: string;
+  // @Input({required: true}) avatar!: string;
+  // @Input({required: true}) name!: string;
+  @Input({required: true}) user!: UserType
+  // But output decorator is there from the 1st version of angular itself. Most of the projects uses this.
+  // @Output() select = new EventEmitter();
+  // we can use the output decorator to define the output property in the component.
+  select = output<string>()
+
+  // input is used to define the input property in the component.
+  // input.required<string>() is used to make the input property required and it will be showed in the html template.
+  // it is a signal input property.
+  // avatar = input.required<string>();
+  // name = input.required<string>();
+  // imagePath = computed(() => 'assets/images/' + this.avatar);
 
   get ImagePath() {
-    return 'assets/images/' + this.avatar;
+    return 'assets/images/' + this.user.avatar;
   }
 
-  onSelectUser() {}
+  onSelectUser() {
+    this.select.emit(this.user.id)
+  }
 }
