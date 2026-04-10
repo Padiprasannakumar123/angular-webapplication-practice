@@ -1,5 +1,6 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { FormControl, FormsModule } from '@angular/forms';
+import { TasksService } from '../tasks.service';
 
 @Component({
   selector: 'app-new-task',
@@ -8,21 +9,19 @@ import { FormControl, FormsModule } from '@angular/forms';
   styleUrl: './new-task.css',
 })
 export class NewTask {
+  @Input({required: true}) userId!: string;
   @Output() cancel = new EventEmitter<void>()
-  @Output() add = new EventEmitter<{title: string, summary: string, dueDate: Date}>()
   enteredTitle = ''
   enteredSummary = ''
   enteredDueDate = ''
-
-  onTitleChange(event: Event) {
-    this.enteredTitle = (event.target as HTMLInputElement).value
-  }
-  
+  private tasksService = inject(TasksService)
   onCancel() {
     this.cancel.emit()
   }
   onSubmit() {
-    console.log(this.enteredTitle, this.enteredSummary, this.enteredDueDate)
-    this.add.emit({title: this.enteredTitle, summary: this.enteredSummary, dueDate: new Date(this.enteredDueDate)})
+    // console.log(this.enteredTitle, this.enteredSummary, this.enteredDueDate)
+    // this.add.emit({title: this.enteredTitle, summary: this.enteredSummary, dueDate: new Date(this.enteredDueDate)})
+    this.tasksService.addTask({title:this.enteredTitle, description:this.enteredSummary, dueDate:new Date(this.enteredDueDate)}, this.userId)
+    this.cancel.emit()
   }
 }
