@@ -1,7 +1,10 @@
-<div class="overflow-hidden rounded-md shadow-[0_1px_6px_rgba(0,0,0,0.1)]">
+<app-card>
   <button
+  [class]="selected 
+      ? 'flex w-full min-w-40 cursor-pointer items-center gap-2 bg-[#9965dd] px-2 py-1.5 text-left text-[#150722] transition-colors duration-150' 
+      : 'flex w-full min-w-40 cursor-pointer items-center gap-2 bg-[#433352] px-2 py-1.5 text-left text-[#c3b3d1] transition-colors duration-150 hover:bg-[#9965dd] hover:text-[#150722]'"
     (click)="onSelectUser()"
-    class="flex w-full min-w-40 cursor-pointer items-center gap-2 bg-[#433352] px-2 py-1.5 text-left text-[#c3b3d1] transition-colors duration-150 hover:bg-[#9965dd] hover:text-[#150722] active:bg-[#9965dd] active:text-[#150722]"
+
   >
     <img
       [src]="ImagePath"
@@ -10,4 +13,4 @@
     />
     <span class="m-0 p-0 text-[0.8rem] font-normal">{{ user.name }}</span>
   </button>
-</div>
+</app-card>

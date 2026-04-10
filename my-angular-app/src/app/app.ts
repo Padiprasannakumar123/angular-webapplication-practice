@@ -12,13 +12,13 @@ import { Tasks } from './components/tasks/tasks';
 })
 export class App {
   users = DUMMY_USERS;
-  selecedUser = 'u1';
+  selectedUserId?: string;
 
   get selectedUser() {
-    return this.users.find((user) => user.id === this.selecedUser);
+    return this.users.find((user) => user.id === this.selectedUserId);
   }
 
   onSelectUser(id: string) {
-    this.selecedUser = id;
+    this.selectedUserId = id;
   }
 }

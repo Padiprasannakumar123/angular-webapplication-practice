@@ -1,11 +1,12 @@
 import { Component, signal, computed, Input, input, Output, EventEmitter,output } from '@angular/core';
 import { DUMMY_USERS } from '../../data/dummy-users';
 import { UserType } from '../../models/user.model';
+import { Card } from '../../shared/card/card';
 
 const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length);
 @Component({
   selector: 'app-user',
-  imports: [],
+  imports: [Card],
   templateUrl: './user.html',
   styleUrl: './user.css',
 })
@@ -32,9 +33,10 @@ export class User {
   // @Input({required: true}) name!: string;
   @Input({required: true}) user!: UserType
   // But output decorator is there from the 1st version of angular itself. Most of the projects uses this.
-  // @Output() select = new EventEmitter();
+  @Output() select = new EventEmitter();
   // we can use the output decorator to define the output property in the component.
-  select = output<string>()
+  @Input({required: true}) selected!: boolean;
+  // select = output<string>()
 
   // input is used to define the input property in the component.
   // input.required<string>() is used to make the input property required and it will be showed in the html template.
