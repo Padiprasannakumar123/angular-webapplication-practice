@@ -1,16 +1,13 @@
 import { Component } from '@angular/core';
-import { Header } from './components/header/header';
-import { User } from './components/user/user';
 import { DUMMY_USERS } from './data/dummy-users';
-import { Tasks } from './components/tasks/tasks';
 
 @Component({
   selector: 'app-root',
-  imports: [Header,User,Tasks],
+  standalone: false,
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
+export class AppComponent {
   users = DUMMY_USERS;
   selectedUserId?: string;
 

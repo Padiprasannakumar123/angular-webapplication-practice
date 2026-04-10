@@ -1,12 +1,10 @@
-import { Component,Input,Output,output,EventEmitter, inject } from '@angular/core';
+import { Component,Input,Output,EventEmitter, inject } from '@angular/core';
 import { TaskType } from '../../../models/tasks.model';
-import { Card } from '../../../shared/card/card';
-import { DatePipe } from '@angular/common';
 import { TasksService } from '../tasks.service';
 
 @Component({
   selector: 'app-task',
-  imports: [Card, DatePipe],
+  standalone: false,
   templateUrl: './task.html',
   styleUrl: './task.css',
 })

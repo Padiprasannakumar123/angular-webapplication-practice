@@ -1,12 +1,11 @@
 import { Component, signal, computed, Input, input, Output, EventEmitter,output } from '@angular/core';
 import { DUMMY_USERS } from '../../data/dummy-users';
 import { UserType } from '../../models/user.model';
-import { Card } from '../../shared/card/card';
 
 const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length);
 @Component({
   selector: 'app-user',
-  imports: [Card],
+  standalone: false,
   templateUrl: './user.html',
   styleUrl: './user.css',
 })

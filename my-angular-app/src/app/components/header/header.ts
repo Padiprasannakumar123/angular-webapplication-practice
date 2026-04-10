@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
 // previously all the components are module based in the version 14 standalone components are introduced
 @Component({
   selector: 'app-header',
-  imports: [],
+  standalone: false,
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
