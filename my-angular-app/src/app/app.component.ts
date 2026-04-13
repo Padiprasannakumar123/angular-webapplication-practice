@@ -1,9 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  standalone: false,
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class App {}
+export class App {
+  investmentResults = signal<{
+    year: number;
+    investmentValue: number;
+    interest: number;
+    totalInterest: number;
+    investedCapital: number;
+  }[]>([]);
+
+
+}

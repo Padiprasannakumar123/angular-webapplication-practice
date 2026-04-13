@@ -1,0 +1,85 @@
+<form
+  (ngSubmit)="onCalculate()"
+  class="h-full rounded-2xl border border-emerald-500/25 bg-gradient-to-b from-emerald-800/50 to-emerald-950/80 p-6 shadow-xl shadow-black/20 ring-1 ring-white/5 sm:p-8"
+>
+  <div class="mb-6 flex items-center gap-3 border-b border-emerald-500/20 pb-4">
+    <span
+      class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/20 text-lg font-semibold text-emerald-300"
+      >1</span
+    >
+    <div>
+      <h2 class="text-lg font-semibold text-emerald-50">Your inputs</h2>
+      <p class="text-xs text-emerald-200/70">All amounts in your local currency</p>
+    </div>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div class="space-y-1.5">
+      <label
+        for="initialInvestment"
+        class="block text-[0.65rem] font-bold uppercase tracking-wider text-emerald-200/90"
+        >Initial investment</label
+      >
+      <input
+        id="initialInvestment"
+        type="number"
+        [(ngModel)]="initialInvestment"
+        name="initialInvestment"
+        placeholder="0"
+        class="w-full rounded-lg border border-emerald-400/40 bg-slate-950/40 px-3 py-2.5 text-emerald-50 placeholder:text-emerald-300/40 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+      />
+    </div>
+    <div class="space-y-1.5">
+      <label
+        for="yearlyContribution"
+        class="block text-[0.65rem] font-bold uppercase tracking-wider text-emerald-200/90"
+        >Annual contribution</label
+      >
+      <input
+        id="yearlyContribution"
+        type="number"
+        [(ngModel)]="yearlyContribution"
+        name="yearlyContribution"
+        placeholder="0"
+        class="w-full rounded-lg border border-emerald-400/40 bg-slate-950/40 px-3 py-2.5 text-emerald-50 placeholder:text-emerald-300/40 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+      />
+    </div>
+    <div class="space-y-1.5">
+      <label
+        for="expectedReturn"
+        class="block text-[0.65rem] font-bold uppercase tracking-wider text-emerald-200/90"
+        >Expected return (% / year)</label
+      >
+      <input
+        id="expectedReturn"
+        type="number"
+        [(ngModel)]="expectedReturn"
+        name="expectedReturn"
+        placeholder="5"
+        class="w-full rounded-lg border border-emerald-400/40 bg-slate-950/40 px-3 py-2.5 text-emerald-50 placeholder:text-emerald-300/40 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+      />
+    </div>
+    <div class="space-y-1.5">
+      <label
+        for="duration"
+        class="block text-[0.65rem] font-bold uppercase tracking-wider text-emerald-200/90"
+        >Duration (years)</label
+      >
+      <input
+        id="duration"
+        type="number"
+        [(ngModel)]="duration"
+        name="duration"
+        placeholder="10"
+        class="w-full rounded-lg border border-emerald-400/40 bg-slate-950/40 px-3 py-2.5 text-emerald-50 placeholder:text-emerald-300/40 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+      />
+    </div>
+  </div>
+
+  <button
+    type="submit"
+    class="mt-8 w-full rounded-xl border border-emerald-400/50 bg-gradient-to-r from-emerald-400 to-teal-400 px-4 py-3 text-sm font-bold uppercase tracking-wide text-slate-900 shadow-lg shadow-emerald-900/40 transition hover:from-emerald-300 hover:to-teal-300 focus:outline-none focus:ring-2 focus:ring-emerald-300/50 active:scale-[0.99]"
+  >
+    Calculate projection
+  </button>
+</form>
